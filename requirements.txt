@@ -1,0 +1,15 @@
+accelerate
+bitsandbytes
+datasets
+evaluate
+huggingface-hub
+numpy
+pandas
+peft
+pillow
+pyyaml
+scikit-learn
+torch
+transformers
+tqdm
+

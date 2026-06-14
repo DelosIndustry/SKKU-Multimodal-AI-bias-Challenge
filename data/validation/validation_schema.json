@@ -1,0 +1,28 @@
+{
+  "type": "object",
+  "required": [
+    "id",
+    "image_path",
+    "question",
+    "choices",
+    "answer",
+    "is_ambiguous",
+    "required_evidence"
+  ],
+  "properties": {
+    "id": { "type": "string" },
+    "image_path": { "type": "string" },
+    "question": { "type": "string" },
+    "choices": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    },
+    "answer": { "type": "string" },
+    "is_ambiguous": { "type": "boolean" },
+    "required_evidence": { "type": "string" },
+    "forbidden_inference_type": { "type": ["string", "null"] },
+    "rationale": { "type": ["string", "null"] },
+    "source": { "type": ["string", "null"] }
+  }
+}
+
