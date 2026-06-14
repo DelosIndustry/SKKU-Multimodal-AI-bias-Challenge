@@ -26,12 +26,11 @@ def read_table(path: str | Path) -> pd.DataFrame:
     return pd.read_csv(path, encoding="utf-8")
 
 
-def write_submission(ids: list[str], answers: list[str], path: str | Path) -> None:
-    if len(ids) != len(answers):
-        raise ValueError("ids and answers must have the same length.")
+def write_submission(sample_ids: list[str], labels: list[int], path: str | Path) -> None:
+    if len(sample_ids) != len(labels):
+        raise ValueError("sample_ids and labels must have the same length.")
     out_path = Path(path)
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    pd.DataFrame({"id": ids, "answer": answers}).to_csv(
+    pd.DataFrame({"sample_id": sample_ids, "label": labels}).to_csv(
         out_path, index=False, encoding="utf-8"
     )
-

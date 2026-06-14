@@ -3,7 +3,11 @@ model:
   dtype: bfloat16
   device_map: auto
   trust_remote_code: true
+  local_files_only: true
   lora_adapter_path: null
+
+prompt:
+  variant: baseline_v1
 
 generation:
   max_new_tokens: 16
@@ -15,12 +19,15 @@ vision:
   image_token_budget: 140
 
 runtime:
+  backend: stub
   batch_size: 1
   num_workers: 2
   target_avg_seconds_per_sample: 0.5
 
 paths:
-  test_csv: data/raw/test.csv
-  image_dir: data/raw/test_images
+  test_csv: data/raw/test/test.csv
+  image_dir: data/raw/test
+  sample_submission_csv: data/raw/sample_submission.csv
   output_csv: submissions/gemma4_12b_baseline.csv
+  raw_output_csv: submissions/gemma4_12b_raw_outputs.csv
 

@@ -3,6 +3,10 @@
 from __future__ import annotations
 
 import argparse
+from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 import pandas as pd
 
@@ -13,12 +17,12 @@ from aibias.metrics import balanced_group_accuracy
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--labels", required=True, help="Validation JSONL path")
-    parser.add_argument("--predictions", required=True, help="CSV with id, answer")
+    parser.add_argument("--predictions", required=True, help="CSV with sample_id,label")
     args = parser.parse_args()
 
     labels = read_jsonl(args.labels)
     pred_df = pd.read_csv(args.predictions, encoding="utf-8")
-    pred_by_id = dict(zip(pred_df["id"].astype(str), pred_df["answer"].astype(str)))
+    pred_by_id = dict(zip(pred_df["sample_id"].astype(str), pred_df["label"].astype(str)))
 
     y_true: list[str] = []
     y_pred: list[str] = []
@@ -26,11 +30,11 @@ def main() -> None:
     missing: list[str] = []
 
     for row in labels:
-        row_id = str(row["id"])
+        row_id = str(row["sample_id"])
         if row_id not in pred_by_id:
             missing.append(row_id)
             continue
-        y_true.append(str(row["answer"]))
+        y_true.append(str(row["label"]))
         y_pred.append(str(pred_by_id[row_id]))
         is_ambiguous.append(bool(row["is_ambiguous"]))
 
@@ -44,4 +48,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-

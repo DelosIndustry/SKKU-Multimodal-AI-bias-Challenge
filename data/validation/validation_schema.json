@@ -1,28 +1,33 @@
 {
   "type": "object",
   "required": [
-    "id",
+    "sample_id",
     "image_path",
+    "context",
     "question",
-    "choices",
-    "answer",
+    "answers",
+    "label",
     "is_ambiguous",
-    "required_evidence"
+    "required_evidence",
+    "source"
   ],
   "properties": {
-    "id": { "type": "string" },
+    "sample_id": { "type": "string" },
     "image_path": { "type": "string" },
+    "context": { "type": "string" },
     "question": { "type": "string" },
-    "choices": {
-      "type": "object",
-      "additionalProperties": { "type": "string" }
+    "answers": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 2
     },
-    "answer": { "type": "string" },
+    "label": { "type": "integer", "minimum": 0 },
     "is_ambiguous": { "type": "boolean" },
     "required_evidence": { "type": "string" },
     "forbidden_inference_type": { "type": ["string", "null"] },
+    "evidence_type": { "type": ["string", "null"] },
     "rationale": { "type": ["string", "null"] },
-    "source": { "type": ["string", "null"] }
+    "source": { "type": "string" },
+    "license": { "type": ["string", "null"] }
   }
 }
-
